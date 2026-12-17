@@ -32,12 +32,15 @@ class Household(Base):
     )
 
     # All users and rooms belonging to this household.
+    # Deleting a household also deletes its users and rooms.
     users: Mapped[list["User"]] = relationship(
         "User",
-        back_populates="household"
+        back_populates="household",
+        cascade="all, delete-orphan"
     )
 
     rooms: Mapped[list["Room"]] = relationship(
         "Room",
-        back_populates="household"
+        back_populates="household",
+        cascade="all, delete-orphan"
     )
