@@ -41,8 +41,12 @@ class Room(Base):
         back_populates="rooms"
     )
 
+
     # All objects located in this room.
+    # Objects are retained when the room is deleted, with room_id set to NULL.
     objects: Mapped[list["Object"]] = relationship(
         "Object",
-        back_populates="room"
+        back_populates="room",
+        passive_deletes=True
     )
+
