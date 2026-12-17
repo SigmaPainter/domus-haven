@@ -1,7 +1,7 @@
 
 from fastapi import FastAPI
 
-from api.routers import households, rooms, users, object_categories
+from api.routers import households, rooms, users, object_categories, objects
 
 
 app = FastAPI(
@@ -14,6 +14,7 @@ app.include_router(households.router)
 app.include_router(rooms.router)
 app.include_router(users.router)
 app.include_router(object_categories.router)
+app.include_router(objects.router)
 
 
 @app.get("/")
