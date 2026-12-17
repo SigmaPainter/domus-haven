@@ -1,7 +1,7 @@
 
 from fastapi import FastAPI
 
-from api.routers import households
+from api.routers import households, rooms
 
 
 app = FastAPI(
@@ -11,6 +11,7 @@ app = FastAPI(
 )
 
 app.include_router(households.router)
+app.include_router(rooms.router)
 
 
 @app.get("/")
