@@ -9,7 +9,8 @@ from api.routers import (
     objects,
     instructions,
     instructions_steps,
-    images
+    images,
+    instruction_step_images
 )
 
 
@@ -27,6 +28,7 @@ app.include_router(objects.router)
 app.include_router(instructions.router)
 app.include_router(instructions_steps.router)
 app.include_router(images.router)
+app.include_router(instruction_step_images.router)
 
 
 @app.get("/")
