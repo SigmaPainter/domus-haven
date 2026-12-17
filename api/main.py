@@ -7,7 +7,8 @@ from api.routers import (
     users,
     object_categories,
     objects,
-    instructions
+    instructions,
+    instructions_steps
 )
 
 
@@ -23,6 +24,7 @@ app.include_router(users.router)
 app.include_router(object_categories.router)
 app.include_router(objects.router)
 app.include_router(instructions.router)
+app.include_router(instructions_steps.router)
 
 
 @app.get("/")
