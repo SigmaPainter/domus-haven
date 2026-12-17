@@ -11,7 +11,8 @@ from api.routers import (
     instructions_steps,
     images,
     instruction_step_images,
-    faqs
+    faqs,
+    object_documents
 )
 
 
@@ -31,7 +32,7 @@ app.include_router(instructions_steps.router)
 app.include_router(images.router)
 app.include_router(instruction_step_images.router)
 app.include_router(faqs.router)
-
+app.include_router(object_documents.router)
 
 @app.get("/")
 def root():
